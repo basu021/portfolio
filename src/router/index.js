@@ -23,7 +23,7 @@ const router = createRouter({
           {
             name: 'description',
             content:
-              "Discover the portfolio of Basudev Rout, passionate Database Administrator, specializing in database management, optimization, and administration."
+              "Discover the portfolio of Basudev Rout, passionate Database Administrator from Bhubaneswar, Odisha, India, specializing in database management, optimization, and administration."
           },
           {
             name: 'keywords',
@@ -68,7 +68,7 @@ const router = createRouter({
           {
             name: 'twitter:description',
             content:
-              "Discover the portfolio of Basudev Rout, passionate Database Administrator, specializing in database management, optimization, and administration."
+              "Discover the portfolio of Basudev Rout, passionate Database Administrator from Bhubaneswar, Odisha, India, specializing in database management, optimization, and administration."
           },
           {
             name: 'twitter:image',
@@ -89,7 +89,7 @@ const router = createRouter({
           {
             property: 'og:description',
             content:
-              "Discover the portfolio of Basudev Rout, passionate Database Administrator, specializing in database management, optimization, and administration."
+              "Discover the portfolio of Basudev Rout, passionate Database Administrator from Bhubaneswar, Odisha, India, specializing in database management, optimization, and administration."
           },
           {
             property: 'og:site_name',
@@ -136,7 +136,7 @@ const router = createRouter({
           {
             name: 'description',
             content:
-              "Discover the office of Basudev Rout, passionate Database Administrator, specializing in database management, optimization, and administration."
+              "Discover the office of Basudev Rout, passionate Database Administrator from Bhubaneswar, Odisha, India, specializing in database management, optimization, and administration."
           },
           {
             name: 'keywords',
@@ -181,7 +181,7 @@ const router = createRouter({
           {
             name: 'twitter:description',
             content:
-              "Discover the office of Basudev Rout, passionate Database Administrator, specializing in database management, optimization, and administration."
+              "Discover the office of Basudev Rout, passionate Database Administrator from Bhubaneswar, Odisha, India, specializing in database management, optimization, and administration."
           },
           {
             name: 'twitter:image',
@@ -202,7 +202,7 @@ const router = createRouter({
           {
             name: 'og:description',
             content:
-              "Discover the office of Basudev Rout, passionate Database Administrator, specializing in database management, optimization, and administration."
+              "Discover the office of Basudev Rout, passionate Database Administrator from Bhubaneswar, Odisha, India, specializing in database management, optimization, and administration."
           },
           {
             name: 'og:site_name',

@@ -1,12 +1,41 @@
 [
-
+  {
+    "id": "myProjects",
+    "title": {
+      "en": "My Projects",
+      "fr": "Mes projets"
+    },
+    "subtitle": {
+      "en": "See all my projects",
+      "fr": "Voir tous mes projets"
+    },
+    "imgSrc": "/img/icons/projects/projects-icon-lg.webp",
+    "onDesktop": true,
+    "resizable": true,
+    "windowsHeaderLogo": true,
+    "isSearchVisible": true,
+    "headerPosition": "left",
+    "headerToolsId": "default",
+    "menuHeaderItemsId": "default",
+    "iconSrc": "/img/icons/projects/projects-icon-sm.webp",
+    "initPositionX": 180,
+    "initPositionY": 100,
+    "initWidth": 660,
+    "initHeight": 500,
+    "minWidth": 200,
+    "minHeight": 160,
+    "component": "MyProjects",
+    "leftMenuType": "default"
+  },
   {
     "id": "contact",
     "title": {
-      "en": "Contact me"
+      "en": "Contact me",
+      "fr": "Me contacter"
     },
     "subtitle": {
-      "en": "Leave me a message"
+      "en": "Leave me a message",
+      "fr": "Laissez moi un message"
     },
     "imgSrc": "/img/icons/contact/email-icon-lg.webp",
     "onDesktop": true,
@@ -29,10 +58,12 @@
   {
     "id": "myCV",
     "title": {
-      "en": "My CV"
+      "en": "My CV",
+      "fr": "Mon CV"
     },
     "subtitle": {
-      "en": "See the curriculum vitae"
+      "en": "See the curriculum vitae",
+      "fr": "Voir le curriculum vitae"
     },
     "imgSrc": "/img/icons/cv/cv-icon-lg.webp",
     "onDesktop": true,
@@ -45,7 +76,7 @@
     "iconSrc": "/img/icons/cv/cv-icon-sm.webp",
     "initPositionX": 240,
     "initPositionY": 180,
-    "initWidth": 385,
+    "initWidth": 780,
     "initHeight": 500,
     "minWidth": 200,
     "minHeight": 160,
@@ -55,7 +86,8 @@
   {
     "id": "music",
     "title": {
-      "en": "My Musics"
+      "en": "My Musics",
+      "fr": "Mes Musiques"
     },
     "imgSrc": "/img/icons/music/playmusic-icon-lg.webp",
     "onDesktop": true,
@@ -78,7 +110,8 @@
   {
     "id": "documents",
     "title": {
-      "en": "My Documents"
+      "en": "My Documents",
+      "fr": "Mes documents"
     },
     "imgSrc": "/img/icons/documents/folder-docs-icon-sm.webp",
     "onDesktop": false,
@@ -101,7 +134,8 @@
   {
     "id": "pictures",
     "title": {
-      "en": "My Pictures"
+      "en": "My Pictures",
+      "fr": "Mes Images"
     },
     "imgSrc": "/img/icons/pictures/folder-images-icon-sm.webp",
     "onDesktop": false,
@@ -124,7 +158,8 @@
   {
     "id": "calendar",
     "title": {
-      "en": "Calendar"
+      "en": "Calendar",
+      "fr": "Calendrier"
     },
     "imgSrc": "/img/icons/calendar/calendar-icon-lg.webp",
     "onDesktop": false,
@@ -147,7 +182,8 @@
   {
     "id": "minesweeper",
     "title": {
-      "en": "Minesweeper"
+      "en": "Minesweeper",
+      "fr": "Démineur"
     },
     "imgSrc": "/img/icons/minesweeper/minesweeper-icon-lg.webp",
     "onDesktop": true,
@@ -170,7 +206,8 @@
   {
     "id": "notepad",
     "title": {
-      "en": "Notepad"
+      "en": "Notepad",
+      "fr": "Bloc-notes"
     },
     "imgSrc": "/img/icons/notepad/notepad-icon-lg.webp",
     "onDesktop": true,
@@ -193,10 +230,12 @@
   {
     "id": "doom",
     "title": {
-      "en": "Doom"
+      "en": "Doom",
+      "fr": "Doom"
     },
     "subtitle": {
-      "en": "Play doom thanks to js-dos"
+      "en": "Play doom thanks to js-dos",
+      "fr": "Jouer à doom grâce à js-dos"
     },
     "imgSrc": "/img/icons/doom/doom-icon-lg.webp",
     "onDesktop": true,
@@ -219,10 +258,12 @@
   {
     "id": "terminal",
     "title": {
-      "en": "Terminal"
+      "en": "Terminal",
+      "fr": "Terminal"
     },
     "subtitle": {
-      "en": "Run commands using the terminal"
+      "en": "Run commands using the terminal",
+      "fr": "Lancer des commandes avec le terminal"
     },
     "imgSrc": "/img/icons/cmd-icon-lg.webp",
     "onDesktop": false,
@@ -241,5 +282,33 @@
     "minHeight": 160,
     "component": "Terminal",
     "leftMenuType": ""
+  },
+    {
+    "id": "services",
+    "title": {
+      "en": "Services",
+      "fr": "Prestations"
+    },
+    "subtitle": {
+      "en": "Check out my services",
+      "fr": "Découvrez mes services"
+    },
+    "imgSrc": "/img/icons/services-icon-lg.webp",
+    "onDesktop": true,
+    "resizable": true,
+    "windowsHeaderLogo": false,
+    "isSearchVisible": true,
+    "headerPosition": "left",
+    "headerToolsId": "default",
+    "menuHeaderItemsId": "default",
+    "iconSrc": "/img/icons/services-icon-lg.webp",
+    "initPositionX": 220,
+    "initPositionY": 350,
+    "initWidth": 660,
+    "initHeight": 500,
+    "minWidth": 200,
+    "minHeight": 160,
+    "component": "Services",
+    "leftMenuType": "default"
   }
 ]

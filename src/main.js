@@ -34,10 +34,12 @@ app.use(router)
 app.use(head)
 app.use(i18n)
 
-if (import.meta.env.MODE === 'production') {
+// Analytics are only enabled when your own Matomo server is configured
+const matomoHost = import.meta.env.VITE_APP_MATOMO_HOST
+if (import.meta.env.MODE === 'production' && matomoHost) {
   app.use(VueMatomo, {
-    host: 'https://matomo.rocketegg.systems',
-    siteId: 1
+    host: matomoHost,
+    siteId: import.meta.env.VITE_APP_MATOMO_SITE_ID || 1
   })
   window._paq.push(['trackPageView'])
 }

@@ -16,6 +16,7 @@
     "address": "Address",
     "design": "Design",
     "tasksDone": "Tasks done on the project",
+    "videoNotSupported": "Your browser does not support videos.",
     "techInfo": "Technical informations",
     "componentsDot": "Components :",
     "components": "Components",
@@ -126,7 +127,7 @@
         "secondTitle": "Thanks",
         "helpFirst": "This project was carried out with the help of Dockurr windows xp, which enabled me to run a Windows XP environment on my computer very easily.",
         "helpSecond": "Spotify's API enabled me to retrieve my playlist information, display it on my site and add an integrated player.",
-        "helpThird": "For the server side, I used a Node.js server to compile the site and manage the contact form. The website is hosted on hostinger and the CI / CD is made using my homeserver.",
+        "helpThird": "For the server side, I used a Node.js server to compile the site and manage the contact form. The website is hosted on Infomaniak and the CI / CD is made using my homeserver.",
         "helpFourth": "I was able to recover the Windows XP images and integrate them into my project thanks to the internet archive website. Many thanks to them.",
         "helpFifth": "My cat partly helped by stepping on my keyboard, but mostly she was a moral support."
       },
@@ -137,12 +138,20 @@
         "secondParagraph": "This site, accessible at the URL https://rbasu.in (the « Site »), is edited by:",
         "thirdParagraph": "Basudev Rout, residing at Bhubaneswar, India, of Indian nationality (India), born on 04/17/2001.",
         "hosting": "Hosting",
-        "fourthParagraph": "The Site is hosted by Hostinger International LTD, which can be contacted at the following address: https://www.hostinger.fr/contact",
+        "fourthParagraph": "The Site is hosted by Infomaniak Network SA, which can be contacted at the following address: https://www.infomaniak.com/en/help",
         "dirPublication": "Publication director",
         "fifthParagraph": "The Publication Director is: Basudev Rout.",
         "contact": "Contact",
         "sixthParagraph": "For any questions, information about the products presented on the Site, or regarding the Site itself, you can leave a message at the following email address:"
       }
+    },
+    "services": {
+      "price": "Price",
+      "duration": "Duration",
+      "features": "Features",
+      "interested": "Interested in this service?",
+      "contactMessage": "Feel free to contact me to discuss your project and get a personalized quote.",
+      "contactForm": "Contact Form"
     }
   },
   "project": {
@@ -199,7 +208,7 @@
       "goalThird": "Apply a design consistent with the EMC2 visual identity.",
       "goalFourth": "Test in staging to ensure site stability.",
       "goalFifth": "Deploy updates to production via SSH.",
-      "goalSixth": "Optimize navigation for a better user experience."
+      "goalSixth": "Optimize navigatio  n for a better user experience."
     },
     "aidella": {
       "contextFirstParagraph": "Les Terres d'Aidella is a dog breeding kennel located in the Vosges region. Passionate animal lovers with the goal of sharing their passion and expertise with as many people as possible.",
@@ -234,6 +243,16 @@
       "goalFifth": "Ensure smooth navigation between different projects",
       "goalSixth": "Maintain visual quality across all devices and resolutions"
     },
+    "gemmyo": {
+      "contextFirstParagraph": "Gemmyo is a French jewelry brand that sells nearly half of its jewelry online.",
+      "contextSecondParagraph": "It wants to improve the user experience of its e-commerce website and redesign its email sending system for all stages of the order process in the 4 languages used.",
+      "tasksDoneFirst": "Refactor the static pages of the e-commerce website, like the gemstone presentation page",
+      "tasksDoneSecond": "Add a dynamic product option feature with metals and stones on the product page and in the cart",
+      "tasksDoneThird": "Redesign all transactional emails of the e-commerce website",
+      "tasksDoneFourth": "Develop commands for mass data processing",
+      "tasksDoneFifth": "Optimize the website's SEO and loading speed, especially with product and shop structured data",
+      "tasksDoneSixth": "Implement and design end-to-end tests on the order process"
+    },
     "homeserver": {
       "contextFirstParagraph": "This project was carried out by Pierre, who owns a video production company, and me, a web developer.",
       "contextSecondParagraph": "A team you wouldn't necessarily count on to set up a server, I agree. But we share a common passion. Digging into subjects we know nothing about and trying to understand how a server works and how to set it up.",
@@ -263,5 +282,14 @@
     "logoLoading": "Logo portfolio XP black loading",
     "logoLogin": "Logo portfolio XP white login",
     "currLang": "Current language"
+  },
+  "clippy": {
+    "greeting": "Hi there! 👋",
+    "message": "It looks like you're enjoying this portfolio! Would you like to support the project?",
+    "starRepo": "Star on GitHub",
+    "buyMeCoffee": "Buy me a coffee",
+    "dontShowAgain": "Don't show this again",
+    "close": "Close",
+    "clippyAlt": "Clippy assistant"
   }
 }

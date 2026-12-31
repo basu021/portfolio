@@ -68,7 +68,8 @@ const getSpotifyEmbedUrl = (track) => `https://open.spotify.com/embed/track/${tr
 const localTrackExists = async (audioFile) => {
   try {
     const response = await fetch(audioFile, { method: 'HEAD' })
-    return response.ok
+    // Single page servers answer missing files with index.html and a 200
+    return response.ok && !response.headers.get('content-type')?.includes('text/html')
   } catch {
     return false
   }
@@ -89,8 +90,12 @@ const stopCurrentLocalTrack = () => {
 }
 
 const startCurrentTrack = async () => {
-  const audioFile = getAudioFile(currentTrack.value)
+  const track = currentTrack.value
+  const audioFile = getAudioFile(track)
   const hasLocalTrack = await localTrackExists(audioFile)
+
+  // The user paused or changed track while we were checking
+  if (!isPlaying.value || currentTrack.value.id !== track.id) return
 
   if (hasLocalTrack) {
     volumeStore.playAudio(audioFile)

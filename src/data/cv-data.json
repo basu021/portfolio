@@ -60,9 +60,9 @@
     },
     "certifications": [
       {
-        "title": "Oracle Certified Database Administrator",
-        "issuer": "Oracle Database Administration",
-        "year": "2024",
+        "title": "Oracle Certified Professional, MySQL 8.0 Database Administrator",
+        "issuer": "Oracle",
+        "year": "June 2025",
         "credential": "MySQL 8.0"
       }
     ],
