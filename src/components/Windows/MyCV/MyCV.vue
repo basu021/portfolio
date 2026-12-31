@@ -16,43 +16,44 @@ if (today.getMonth() < birthdate.getMonth() || (today.getMonth() === birthdate.g
   age.value--
 }
 
-const currentLocale = computed(() => localeStore.currentLocale)
+// The CV is only written in English for now, so other languages fall back to it
+const cv = computed(() => cvData[localeStore.currentLocale] || cvData.en)
 
 // Computed property to get the localized education data
 const educationData = computed(() => {
-  return cvData[currentLocale.value]?.education || []
+  return cv.value.education || []
 })
 
 // Computed property to get the localized work experience data
 const experienceData = computed(() => {
-  return cvData[currentLocale.value]?.workExperience || []
+  return cv.value.workExperience || []
 })
 
 // Computed property to get skills data
 const skillsData = computed(() => {
-  return cvData[currentLocale.value]?.skills || {}
+  return cv.value.skills || {}
 })
 
 // Computed property to get certifications data
 const certificationsData = computed(() => {
-  return cvData[currentLocale.value]?.certifications || []
+  return cv.value.certifications || []
 })
 
 // Computed property to get summary
 const summary = computed(() => {
-  return cvData[currentLocale.value]?.summary || ''
+  return cv.value.summary || ''
 })
 
 // Computed property to get tech stack
 const techStack = computed(() => {
-  return cvData[currentLocale.value]?.techStack || []
+  return cv.value.techStack || []
 })
 
 // Download CV function
 const downloadCV = () => {
   const link = document.createElement('a')
-  link.href = `/pdf/CV_basudev_rout_${localeStore.currentLocale}.pdf`
-  link.download = `CV_basudev_rout_${localeStore.currentLocale}.pdf`
+  link.href = '/pdf/CV_basudev_rout_en.pdf'
+  link.download = 'CV_basudev_rout_en.pdf'
   link.click()
 }
 </script>

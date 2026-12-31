@@ -1,6 +1,6 @@
 <template>
-  <div class="absolute bottom-0 w-full bg-player h-14 shadow-inner">
-    <div class="flex items-center justify-between h-full px-2">
+  <div class="absolute bottom-0 w-full bg-player shadow-inner" :class="spotifyEmbedUrl ? 'h-56' : 'h-14'">
+    <div class="flex items-center justify-between h-14 px-2">
       <div class="w-1/3">
         <div class="flex items-center gap-2">
           <img v-if="currentTrack.album && currentTrack.album.images" :src="currentTrack.album.images[0].url" alt="cover album musique" class="w-10 h-10 rounded-sm" />
@@ -29,6 +29,17 @@
         <p class="text-xs font-trebuchet-pixel text-center">{{ formatTime(currentTime) }} / {{ formatTime(currentTrack.duration_ms) }}</p>
       </div>
     </div>
+    <div v-if="spotifyEmbedUrl" class="px-3 pb-3">
+      <iframe
+        :src="spotifyEmbedUrl"
+        width="100%"
+        height="152"
+        frameborder="0"
+        allowfullscreen=""
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy"
+      ></iframe>
+    </div>
   </div>
 </template>
 
@@ -48,8 +59,53 @@ const volumeStore = useVolumeStore()
 const currentTrack = ref(props.playlist[0])
 const isPlaying = ref(false)
 const currentTime = ref(0)
-const trackTime = ref(0)
+const spotifyEmbedUrl = ref('')
 let audioElement = null
+
+const getAudioFile = (track) => `/musics/${track.id}.mp3`
+const getSpotifyEmbedUrl = (track) => `https://open.spotify.com/embed/track/${track.id}`
+
+const localTrackExists = async (audioFile) => {
+  try {
+    const response = await fetch(audioFile, { method: 'HEAD' })
+    // Single page servers answer missing files with index.html and a 200
+    return response.ok && !response.headers.get('content-type')?.includes('text/html')
+  } catch {
+    return false
+  }
+}
+
+const stopCurrentLocalTrack = () => {
+  const currentAudioFile = getAudioFile(currentTrack.value)
+  volumeStore.pauseAudio(currentAudioFile)
+  volumeStore.resetAudio(currentAudioFile)
+  currentTime.value = 0
+
+  if (audioElement) {
+    audioElement.removeEventListener('timeupdate', updateCurrentTime)
+    audioElement = null
+  }
+
+  spotifyEmbedUrl.value = ''
+}
+
+const startCurrentTrack = async () => {
+  const track = currentTrack.value
+  const audioFile = getAudioFile(track)
+  const hasLocalTrack = await localTrackExists(audioFile)
+
+  // The user paused or changed track while we were checking
+  if (!isPlaying.value || currentTrack.value.id !== track.id) return
+
+  if (hasLocalTrack) {
+    volumeStore.playAudio(audioFile)
+    audioElement = volumeStore.audioElements[audioFile]
+    audioElement.addEventListener('timeupdate', updateCurrentTime)
+    return
+  }
+
+  spotifyEmbedUrl.value = getSpotifyEmbedUrl(currentTrack.value)
+}
 
 const updateCurrentTime = () => {
   if (audioElement) {
@@ -60,31 +116,18 @@ const updateCurrentTime = () => {
   }
 }
 
-const togglePlay = () => {
+const togglePlay = async () => {
   isPlaying.value = !isPlaying.value
-  const audioFile = '/musics/' + currentTrack.value.id + '.mp3'
   if (isPlaying.value) {
-    volumeStore.playAudio(audioFile)
-    audioElement = volumeStore.audioElements[audioFile]
-    audioElement.addEventListener('timeupdate', updateCurrentTime)
+    await startCurrentTrack()
   } else {
-    volumeStore.pauseAudio(audioFile)
-    if (audioElement) {
-      audioElement.removeEventListener('timeupdate', updateCurrentTime)
-    }
+    stopCurrentLocalTrack()
   }
 }
 
-const previousTrack = () => {
+const previousTrack = async () => {
   const currentIndex = props.playlist.findIndex((track) => track.id === currentTrack.value.id)
-  const currentAudioFile = '/musics/' + currentTrack.value.id + '.mp3'
-  volumeStore.pauseAudio(currentAudioFile)
-  volumeStore.resetAudio(currentAudioFile)
-  currentTime.value = 0
-
-  if (audioElement) {
-    audioElement.removeEventListener('timeupdate', updateCurrentTime)
-  }
+  stopCurrentLocalTrack()
 
   if (currentIndex === 0) {
     currentTrack.value = props.playlist[props.playlist.length - 1]
@@ -92,24 +135,14 @@ const previousTrack = () => {
     currentTrack.value = props.playlist[currentIndex - 1]
   }
 
-  const newAudioFile = '/musics/' + currentTrack.value.id + '.mp3'
   if (isPlaying.value) {
-    volumeStore.playAudio(newAudioFile)
-    audioElement = volumeStore.audioElements[newAudioFile]
-    audioElement.addEventListener('timeupdate', updateCurrentTime)
+    await startCurrentTrack()
   }
 }
 
-const nextTrack = () => {
+const nextTrack = async () => {
   const currentIndex = props.playlist.findIndex((track) => track.id === currentTrack.value.id)
-  const currentAudioFile = '/musics/' + currentTrack.value.id + '.mp3'
-  volumeStore.pauseAudio(currentAudioFile)
-  volumeStore.resetAudio(currentAudioFile)
-  currentTime.value = 0
-
-  if (audioElement) {
-    audioElement.removeEventListener('timeupdate', updateCurrentTime)
-  }
+  stopCurrentLocalTrack()
 
   if (currentIndex === props.playlist.length - 1) {
     currentTrack.value = props.playlist[0]
@@ -117,11 +150,8 @@ const nextTrack = () => {
     currentTrack.value = props.playlist[currentIndex + 1]
   }
 
-  const newAudioFile = '/musics/' + currentTrack.value.id + '.mp3'
   if (isPlaying.value) {
-    volumeStore.playAudio(newAudioFile)
-    audioElement = volumeStore.audioElements[newAudioFile]
-    audioElement.addEventListener('timeupdate', updateCurrentTime)
+    await startCurrentTrack()
   }
 }
 
@@ -137,23 +167,13 @@ function formatTime(ms) {
 // watch the  trackToggled prop to play the track if it's different from the current track
 watch(
   () => props.trackToggled,
-  (newTrack) => {
+  async (newTrack) => {
     if (newTrack !== currentTrack.value.id) {
-      const currentAudioFile = '/musics/' + currentTrack.value.id + '.mp3'
-      volumeStore.pauseAudio(currentAudioFile)
-      volumeStore.resetAudio(currentAudioFile)
-      currentTime.value = 0
-
-      if (audioElement) {
-        audioElement.removeEventListener('timeupdate', updateCurrentTime)
-      }
+      stopCurrentLocalTrack()
 
       currentTrack.value = props.playlist.find((track) => track.id === newTrack)
-      const newAudioFile = '/musics/' + currentTrack.value.id + '.mp3'
       if (isPlaying.value) {
-        volumeStore.playAudio(newAudioFile)
-        audioElement = volumeStore.audioElements[newAudioFile]
-        audioElement.addEventListener('timeupdate', updateCurrentTime)
+        await startCurrentTrack()
       }
     }
   }
@@ -164,10 +184,7 @@ onUnmounted(() => {
     audioElement.removeEventListener('timeupdate', updateCurrentTime)
   }
   // Reset component state if window is closed
-  const currentAudioFile = '/musics/' + currentTrack.value.id + '.mp3'
-  volumeStore.pauseAudio(currentAudioFile)
-  volumeStore.resetAudio(currentAudioFile)
-  currentTime.value = 0
+  stopCurrentLocalTrack()
 })
 </script>
 

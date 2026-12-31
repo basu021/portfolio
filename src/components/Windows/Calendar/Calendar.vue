@@ -119,7 +119,7 @@ watch(
 )
 
 async function fetchEvents() {
-  const icsFile = '/calendar/calendar-' + localeStore.currentLocale + '.ics'
+  const icsFile = '/calendar/calendar-' + (localeStore.currentLocale === 'fr' ? 'fr' : 'en') + '.ics'
 
   try {
     const response = await fetch(icsFile)

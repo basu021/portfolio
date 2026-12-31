@@ -1,17 +1,18 @@
 # <img src="https://lh6.googleusercontent.com/proxy/O0jtLgr-_kq0MLNcfc-mNens2PSj9oDn4296O8SgMRO2hv4SrTtKjTZN6iecZPdxD67l6YUk26QL0raQ818tXOioabNh1mYpQxQfHw" width="30px" > PorfolioXp
 
 
-[![Quality Gate Status](https://sonarqube.rocketegg.systems/api/project_badges/measure?project=PortfolioXp&metric=alert_status&token=sqb_c0b5f74b6c031ae2f329c6c588e3c8bc48556788)](https://sonarqube.rocketegg.systems/dashboard?id=PortfolioXp)
-[![Lines of Code](https://sonarqube.rocketegg.systems/api/project_badges/measure?project=PortfolioXp&metric=ncloc&token=sqb_c0b5f74b6c031ae2f329c6c588e3c8bc48556788)](https://sonarqube.rocketegg.systems/dashboard?id=PortfolioXp)
-![GitHub package.json ](https://img.shields.io/github/package-json/v/UnMugViolet/portfolio/main)
-![GitHub repo size](https://img.shields.io/github/repo-size/UnMugViolet/portfolio)
-![GitHub License](https://img.shields.io/github/license/UnMugViolet/portfolio)
+![GitHub package.json ](https://img.shields.io/github/package-json/v/basu021/portfolio/main)
+![GitHub repo size](https://img.shields.io/github/repo-size/basu021/portfolio)
+![GitHub License](https://img.shields.io/github/license/basu021/portfolio)
+
+
+This is the portfolio of Basudev Rout, Database Administrator. It is based on [PortfolioXp](https://github.com/UnMugViolet/portfolio) by Paul Jaguin ([buy them a coffee](https://www.buymeacoffee.com/unmugviolet)).
 
 ## 🌐 Website
 
 ![portfolio](https://github.com/user-attachments/assets/77a7b9c0-6276-43b4-8792-a1f6e86306f0)
 
-### [https://pauljaguin.com](https://pauljaguin.com)
+### [https://rbasu.in](https://rbasu.in)
 
 ## 👷 Disclaimers
 
@@ -27,7 +28,7 @@ I've been waiting for the Spotify team to review my application for extension re
 ## ✨ Features
 
 - Loading Screen & Login
-- Internationalisation 🇬🇧 En / 🇫🇷 Fr
+- Internationalisation English (default) / French / Hindi / Odia
 - Play Minesweeper
 - Play DOOM
 - Reach me by email
@@ -43,8 +44,6 @@ I've been waiting for the Spotify team to review my application for extension re
 
 Since WindowsXp design was not really meant to be eco friendly _(thanks to the billions of linear gradients)_
 I did my best to make it as lightweight as possible.
-
-[Link to Website Carbon Calculator website](https://www.websitecarbon.com/website/pauljaguin-com-office/)
 
 ## 🎨 Webdesign
 

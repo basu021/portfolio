@@ -7,6 +7,9 @@ import { createPinia } from 'pinia'
 import { createHead } from '@vueuse/head'
 import { createI18n } from 'vue-i18n'
 import en from './locales/en.json'
+import fr from './locales/fr.json'
+import hi from './locales/hi.json'
+import or from './locales/or.json'
 
 import App from './App.vue'
 import router from './router'
@@ -19,7 +22,10 @@ const i18n = createI18n({
   locale: localStorage.getItem('currentLocale') || 'en',
   fallbackLocale: 'en',
   messages: {
-    en
+    en,
+    fr,
+    hi,
+    or
   }
 })
 
@@ -28,10 +34,12 @@ app.use(router)
 app.use(head)
 app.use(i18n)
 
-if (import.meta.env.MODE === 'production') {
+// Analytics are only enabled when your own Matomo server is configured
+const matomoHost = import.meta.env.VITE_APP_MATOMO_HOST
+if (import.meta.env.MODE === 'production' && matomoHost) {
   app.use(VueMatomo, {
-    host: 'https://matomo.rocketegg.systems',
-    siteId: 1
+    host: matomoHost,
+    siteId: import.meta.env.VITE_APP_MATOMO_SITE_ID || 1
   })
   window._paq.push(['trackPageView'])
 }

@@ -12,7 +12,7 @@ pipeline {
     stages {
         stage('SCM') {
             steps {
-                git url: 'https://github.com/UnMugViolet/portfolio.git', branch: 'main'
+                git url: 'https://github.com/basu021/portfolio.git', branch: 'main'
             }
         }
 
